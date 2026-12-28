@@ -253,8 +253,8 @@ def _resolve_uv_backend(args):
     return True, uv_exe, args.uv_pip_options
 
 
-def go():
-    """Make the magic happen."""
+def build_parser():
+    """Return the argument parser used by the fades CLI."""
     parser = argparse.ArgumentParser(
         prog='fades', epilog=HELP_EPILOG, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument(
@@ -344,7 +344,12 @@ def go():
 
     parser.add_argument('child_program', nargs='?', default=None)
     parser.add_argument('child_options', nargs=argparse.REMAINDER)
+    return parser
 
+
+def go():
+    """Make the magic happen."""
+    parser = build_parser()
     cli_args = parser.parse_args()
 
     # update args from config file (if needed).
